@@ -60,8 +60,6 @@ in {
 
 ## Usage with `flake-parts`
 
-An example of using `nix-mkScript` with `flake-parts`:
-
 ```nix
 {
     description = "Some project using flake-parts";
@@ -90,6 +88,36 @@ An example of using `nix-mkScript` with `flake-parts`:
                     };
                 };
     };
+}
+```
+
+## Usage with `flake-utils`
+
+```Nix
+{
+    description = "Some project using flake-utils";
+
+    inputs = {
+        nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+        flake-utils.url = "github:numtide/flake-utils";
+
+        mk-script.url = "github:givikuna/nix-mkScript";
+    };
+
+    outputs = { self, nixpkgs, flake-utils, mk-script }:
+        flake-utils.lib.eachDefaultSystem (system:
+            let
+                pkgs = nixpkgs.legacyPackages.${system};
+                mkScript = mk-script.lib.mkScript pkgs {};
+            in
+            {
+                devShells.default = pkgs.mkShell {
+                    packages = [
+                        (mkScript "build-docs" "scripts/build.py")
+                        (mkScript "lint" "scripts/lint.nu")
+                    ];
+                };
+            });
 }
 ```
 
