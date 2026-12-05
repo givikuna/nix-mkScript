@@ -8,7 +8,7 @@ It ensures your scripts always execute relative to root of your Git repository, 
 
 ## Supported Languages
 
-Out of the box: `.sh`, `.py`, `.js`, `.ts` (via deno), `.nu`, `.elv`, `.rb`, `.pl`, `.lua`, `.php`, `.awk`.
+Out of the box: `.sh`, `.py`, `.js`, `.ts` (via deno), `.nu`, `.elv`, `rkt`, `.rb`, `.pl`, `.lua`, `.php`, `.awk`.
 
 ## Basic Usage
 
@@ -157,6 +157,29 @@ in
 pkgs.mkShell {
     buildInputs = [
         (mkScript "start" "scripts/start.js")
+    ];
+}
+```
+
+## Execute from Non-Root
+
+By default `mkScript` resolves scripts dynamically against the root of your current git repo at runtime.
+
+But sometimes, this isn't ideal.
+Say if you're doing a global installation, or whatever else.
+
+You can disable the root execution by passing in a flag:
+
+```Nix
+let
+    mkScript = mk-script.lib.mkScript pkgs {
+        executeFromRoot = false;
+        src = ./.;
+    };
+in
+pkgs.mkShell {
+    buildInputs = [
+        (mkScript "deploy" "scripts/deploy")
     ];
 }
 ```
