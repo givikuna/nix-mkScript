@@ -26,6 +26,8 @@
             "rb" = "${pkgs.ruby}/bin/ruby";
             "pl" = "${pkgs.perl}/bin/perl";
             "rkt" = "${pkgs.racket}/bin/racket";
+            "lisp" = "${pkgs.sbcl}/bin/sbcl --script";
+            "cl" = "${pkgs.sbcl}/bin/sbcl --script";
           };
 
           interpreters = defaultInterpreters // customInterpreters;
@@ -45,6 +47,8 @@
                 "${pkgs.python3}/bin/python3"
               else if builtins.match ".*node.*" shebang != null then
                 "${pkgs.nodejs}/bin/node"
+              else if builtins.match ".*sbcl.*" shebang != null then
+                "${pkgs.sbcl}/bin/sbcl --script"
               else if builtins.match ".*bash.*" shebang != null then
                 "${pkgs.bash}/bin/bash"
               else if builtins.match ".*sh.*" shebang != null then

@@ -8,7 +8,7 @@ It ensures your scripts always execute relative to root of your Git repository, 
 
 ## Supported Languages
 
-Out of the box: `.sh`, `.py`, `.js`, `.ts` (via deno), `.nu`, `.elv`, `rkt`, `.rb`, `.pl`, `.lua`, `.php`, `.awk`.
+Out of the box: `.sh`, `.py`, `.js`, `.ts` (via deno), `.nu`, `.elv`, `rkt`, `.rb`, `.pl`, `.lua`, `.php`, `.awk`, `.lisp`, `.cl`.
 
 ## Basic Usage
 
@@ -183,3 +183,22 @@ pkgs.mkShell {
     ];
 }
 ```
+
+## Language Specific
+
+### Common Lisp
+
+If there is a need for a third-party Lisp library (available in `nixpkgs`), one can override the customInterpreters as follows:
+
+```Nix
+{
+mkScript = mk-script.lib.mkScript pkgs {
+    customInterpreters = {
+        "lisp" =
+            "${pkgs.sbcl.withPackages (ps: [ ps.alexandria ps.cl-ppcre ])}/bin/sbcl --script";
+    };
+};
+}
+```
+
+Now, you have access to `alexandria` or `cl-ppcre` or else.
