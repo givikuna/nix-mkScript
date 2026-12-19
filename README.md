@@ -8,7 +8,7 @@ It ensures your scripts always execute relative to root of your Git repository, 
 
 ## Supported Languages
 
-Out of the box: `.sh`, `.py`, `.js`, `.ts` (via deno), `.nu`, `.elv`, `rkt`, `.rb`, `.pl`, `.lua`, `.php`, `.awk`, `.lisp`, `.cl`.
+Out of the box: `.sh`, `.zsh`, `.fish`, `.py`, `.js`, `.ts` (via deno), `.coffee`, `.ls` (LiveScript), `.raku`, `.clj`, `.janet`, `.hy`, `.fnl`, `.ml` (OCaml), `.hs`, `.kts` (Kotlin), `.groovy`, `.cr`, `.hx`, `.swift`, `.nu`, `.elv`, `rkt`, `.rb`, `.pl`, `.lua`, `.php`, `.awk`, `.lisp`, `.cl`.
 
 ## Basic Usage
 
