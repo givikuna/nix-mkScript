@@ -1,0 +1,119 @@
+{
+  "nodes": {
+    "fenix": {
+      "inputs": {
+        "nixpkgs": [
+          "gvpkgs",
+          "nixpkgs"
+        ],
+        "rust-analyzer-src": "rust-analyzer-src"
+      },
+      "locked": {
+        "lastModified": 1795540720,
+        "narHash": "sha256-I4XtLHtuQa4roY8uky/9PqPSpm5sqt6uWkmY5eRxzN0=",
+        "owner": "nix-community",
+        "repo": "fenix",
+        "rev": "c0e82cad53833b053f4e1ec2c596cb3b18f00cbf",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "fenix",
+        "type": "github"
+      }
+    },
+    "gvpkgs": {
+      "inputs": {
+        "fenix": "fenix",
+        "mk-script": "mk-script",
+        "nixpkgs": "nixpkgs",
+        "nixpkgs-20-03": "nixpkgs-20-03"
+      },
+      "locked": {
+        "lastModified": 1796901073,
+        "narHash": "sha256-ZIWHRFc1gRHkJxhGFe1IUlpnInKoHDKw8r7dtiDDfDY=",
+        "owner": "givikuna",
+        "repo": "gvpkgs",
+        "rev": "d61970968e10b83ca9ed5f84ef9757997bc1521a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "givikuna",
+        "repo": "gvpkgs",
+        "type": "github"
+      }
+    },
+    "mk-script": {
+      "locked": {
+        "lastModified": 1791945913,
+        "narHash": "sha256-pItCgq4jo8VZXfOGmekUOzHu/kA7QewXOfrj0tXSlek=",
+        "owner": "givikuna",
+        "repo": "nix-mkScript",
+        "rev": "c7093e3e5bfcef5c3ec7f3e9662a54f87733bcfd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "givikuna",
+        "repo": "nix-mkScript",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1795234589,
+        "narHash": "sha256-f/VVvxf5RsQgWVhUtefoca5ktVg0DA2bnkMOcmSnozo=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "2786a2a72088ecf32aea5b3ec52099e6a7cff78f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs-20-03": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1620055814,
+        "narHash": "sha256-8LEHoYSJiL901bTMVatq+rf8y7QtWuZhwwpKE2fyaRY=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "1db42b7fe3878f3f5f7a4f2dc210772fd080e205",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-20.03",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "gvpkgs": "gvpkgs"
+      }
+    },
+    "rust-analyzer-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795455634,
+        "narHash": "sha256-dQs68Zn+7G1CX+Z40TmtPCIfw3fpfYEuZ90EqiZWIaE=",
+        "owner": "rust-lang",
+        "repo": "rust-analyzer",
+        "rev": "9c74e78e01d7cd31663f4ecf71e65b1cc4b9ccb8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rust-lang",
+        "ref": "nightly",
+        "repo": "rust-analyzer",
+        "type": "github"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
